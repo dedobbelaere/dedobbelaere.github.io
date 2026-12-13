@@ -21,20 +21,20 @@ Thesis: "Contingency in Spinoza’s *Ethics*: A Defense of the Strict Necessitar
 
 ## Invited Talks, Presentations, and Workshops
 
-*Upstate NY AI Safety Workshop*
+*Upstate NY AI Safety Workshop*\
 \- Participant (November 2026)
 
-*Chalmers for Chicagoans: An Introduction to the Hard Problem of Consciousness
+*Chalmers for Chicagoans: An Introduction to the Hard Problem of Consciousness\
 \- Kasthuri Lab, University of Chicago (October 2026)
 
-*Dodging the Question: Non-Solutions to Benardete Paradoxes*
+*Dodging the Question: Non-Solutions to Benardete Paradoxes*\
 \- Illinois Philosophical Association Annual Conference (November 2025)
 \- Dr. Michael Gelven Graduate Philosophy Conference (October 2025)
 
-*A Mereological Middle-Ground: Mind-Dependence and Composite Objects*
+*A Mereological Middle-Ground: Mind-Dependence and Composite Objects*\
 \- 18th Annual Western Michigan University Graduate Conference (March 2025)
 
-*Comments on Akshan DeAlwis’s “Complexity and Knowledge with an Inferential Etiology”*
+*Comments on Akshan DeAlwis’s “Complexity and Knowledge with an Inferential Etiology”*\
 \-  University of Rochester Graduate Epistemology Conference (October 2024)
 
 ## Teaching
@@ -62,16 +62,16 @@ Guest lecture on Spinoza's metaphysics
 ## Service
 
 **University of Rochester Graduate Epistemology Conference**\
-*Organizer, 2026*\
+*Organizer, 2026*
 
 **University of Rochester, Department of Philosophy**\
-*Graduate Student Representative, 2026-2027*\
+*Graduate Student Representative, 2026-2027*
 
 **Sifting & Winnowing Foundation**\
-*Board Member & Public Relations Director, 2019-2022*\
+*Board Member & Public Relations Director, 2019-2022*
 
 **Avukah Journal of Jewish Studies**\
-*Creative Director, 2018-2019*\
+*Creative Director, 2018-2019*
 
 ## Experience
 
