@@ -29,3 +29,6 @@ calibre-web_info.txt
 # generated book data
 src/data/books.json
 public/covers/
+
+# Claude Code local config (dev server launch settings)
+.claude/
