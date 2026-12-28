@@ -11,3 +11,8 @@ const { title, description = "Adam DeDobbelaere is a philosopher at the Universi
 <meta name="theme-color" content={themeColor} />
 <link rel="icon" href="/favicon.ico" sizes="32x32" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+{/* The same property as dedobb.xyz: in its reports the two are told apart by "Hostname". */}
+{import.meta.env.PROD && <Fragment>
+	<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-EFDEWV6B5R"></script>
+	<script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EFDEWV6B5R')</script>
+</Fragment>}
