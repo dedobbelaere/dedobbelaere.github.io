@@ -21,8 +21,8 @@ const { title, page, description = person.intro } = Astro.props;
 		<link rel="preload" href={fell} as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href={roman} as="font" type="font/woff2" crossorigin />
 		<style is:inline set:html={`@font-face{font-family:'IM Fell French Canon';font-weight:400;font-display:block;src:url(${fell}) format('woff2')}`}></style>
-		{/* What only a script can show is hidden while there are scripts; should one fail to arrive, the page is as it is without. */}
-		<script is:inline>document.documentElement.classList.add('js');addEventListener('error',function(e){if(e.target instanceof HTMLScriptElement&&e.target.type==='module')document.documentElement.classList.remove('js')},true)</script>
+		{/* What only a script can show is hidden while there are scripts; should the site's own fail to arrive, the page is as it is without. Only its own: ad blockers stop the counter that Cloudflare adds to every page. */}
+		<script is:inline>document.documentElement.classList.add('js');addEventListener('error',function(e){if(e.target instanceof HTMLScriptElement&&e.target.src.startsWith(location.origin+'/_astro/'))document.documentElement.classList.remove('js')},true)</script>
 		<script is:inline src="/design/letters.js"></script>
 		<script is:inline src="/design/flight.js"></script>
 		{/* The next page is fetched when the pointer rests on its link, so that the name can set off at once. */}
