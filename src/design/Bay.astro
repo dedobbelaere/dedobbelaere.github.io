@@ -1,0 +1,9 @@
+---
+// The painting the colors come from, whole and as it is: in blue ink underneath and in its own colors on top; client.ts says when the pen passes.
+import { links, beside } from './data';
+const dir = '/paintings/';
+---
+<figure class="bay">
+	<div class="pic"><img src={`${dir}low-tide-ink.webp`} alt="" loading="lazy" decoding="async" /><img class="own" src={`${dir}low-tide.webp`} srcset={`${dir}low-tide-1100.webp 1100w, ${dir}low-tide.webp 2200w`} sizes="(min-width:1080px) 64vw, 95vw" alt="A pale cliff under a wide blue sky, small figures on the beach, and the low sea shining" loading="lazy" decoding="async" /></div>
+	<figcaption>Claude Monet, <a {...beside(links.pourville)}><cite>Low Tide at Pourville, near Dieppe</cite></a>, 1882. The four colors of this site are taken from it.</figcaption>
+</figure>

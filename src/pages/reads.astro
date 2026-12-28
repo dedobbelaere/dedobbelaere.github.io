@@ -1,0 +1,25 @@
+---
+import Layout from '../design/Layout.astro';
+import { books, booksIntro, person, smart } from '../design/data';
+import { kern } from '../design/kern';
+---
+<Layout title={`Reads, ${person.name}`} page="reads" description={`Books that ${person.name} has read and recommends.`}>
+	<section class="library wet-host" data-books aria-labelledby="h-reads">
+		<div class="index">
+			<h1 id="h-reads"><span data-great set:html={kern('Reads', 'reads')} /></h1>
+			<p class="intro">{smart(booksIntro)}</p>
+			<ol class="list2" aria-hidden="true">{books.map((b, i) => <li data-row={i}><a href={`#s${b.key}`} tabindex="-1"><b>{b.title}</b> <span>{b.authors.join(' and ')}</span></a></li>)}</ol>
+		</div>
+		<ul class="wall">{books.map((b, i) => (
+			<li class="cov" id={`b${b.key}`}><a href={`#s${b.key}`}><img src={b.thumb} width={b.w} height={b.h} alt="" loading={i > 15 ? 'lazy' : 'eager'} decoding="async" /><span class="cap"><b>{b.title}</b> <span>{b.authors.join(' and ')}</span></span></a></li>
+		))}<li class="heap">{books.length} books. Not yet a heap.</li></ul>
+	</section>
+	<section class="summaries" aria-label="Summaries">{books.map((b) => (
+		<article class="sum" id={`s${b.key}`}>
+			<img src={b.thumb} width={b.w} height={b.h} alt={`Cover of ${b.title}`} loading="lazy" decoding="async" />
+			<div class="tx"><h2 id={`t${b.key}`} set:html={kern(b.title, 'bookTitle')} /><p class="ba">{b.authors.join(' and ')}</p>{b.text.map((t) => <p>{t}</p>)}{(b.series || b.tags) && <p class="tg">{[b.series, b.tags].filter(Boolean).join('. ')}</p>}</div>
+		</article>
+	))}</section>
+	<dialog><div class="bar"><button type="button" data-prev>Previous</button><button type="button" data-next>Next</button><button type="button" data-close>Close</button></div><div data-slot></div></dialog>
+	<script>import '../design/books.ts';</script>
+</Layout>

@@ -1,0 +1,28 @@
+---
+// The printer's device: every item on the site set along one rule, every citation drawn as a semicircle on it.
+import { graph, byKey } from './system';
+import { place } from './geometry';
+interface Props { start?: string }
+const { start = 'P11' } = Astro.props;
+const W = 1000;
+const pos = place(graph, W);
+const arcs = graph.flatMap((n) => n.c.map((c) => ({ from: n.k, to: c, a: Math.min(pos.get(n.k)!, pos.get(c)!), b: Math.max(pos.get(n.k)!, pos.get(c)!) }))).sort((p, q) => q.b - q.a - (p.b - p.a));
+const lit = (a: { from: string; to: string }) => a.from === start || a.to === start;
+arcs.sort((p, q) => +lit(p) - +lit(q)); // picked-out threads lie on top
+const near = new Set([start, ...byKey.get(start)!.cites, ...graph.filter((n) => n.c.includes(start)).map((n) => n.k)]);
+// Labels that would touch lean apart (the script measures and does this properly afterwards).
+const lean = new Map<string, number>();
+const shown = graph.filter((n) => near.has(n.k));
+shown.forEach((n, i) => { const x = pos.get(n.k)!; if (shown[i + 1] && pos.get(shown[i + 1].k)! - x < 36) { lean.set(n.k, -0.55); lean.set(shown[i + 1].k, 0.55); } });
+---
+{/* Drawn twice. Behind the name, on the paper; and over it, blended so that it shows only where there is ink, as lines cut into the letters. */}
+{['back', 'cut'].map((layer) => (
+	<svg class={`fig fig-${layer}`} viewBox="0 0 1000 1000" aria-hidden="true" focusable="false">
+		<g class="fig-arcs">
+			{arcs.map((x) => <path class:list={['arc', { lit: lit(x) }]} data-a={x.from} data-b={x.to} d={`M${x.a.toFixed(2)} 1000A${((x.b - x.a) / 2).toFixed(2)} ${((x.b - x.a) / 2).toFixed(2)} 0 0 1 ${x.b.toFixed(2)} 1000`} vector-effect="non-scaling-stroke" />)}
+		</g>
+	</svg>
+))}
+<div class="fig-rule" aria-hidden="true">
+	{graph.map((n) => <i class:list={['fp', { on: near.has(n.k), me: n.k === start }]} data-k={n.k} style={`left:${(pos.get(n.k)! / 10).toFixed(3)}%`}><b style={lean.has(n.k) ? `--dx:${lean.get(n.k)}em` : undefined}>{n.k}</b></i>)}
+</div>

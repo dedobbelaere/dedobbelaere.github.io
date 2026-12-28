@@ -1,0 +1,22 @@
+---
+import { person, links, paths, spinoza, beside } from './data';
+import { kern } from './kern';
+const year = new Date().getFullYear();
+---
+<footer class="foot">
+	<div class="wet-host"><p class="big"><a href={links.email} data-great set:html={kern(person.email, 'mail')} /></p></div>
+	<div class="small">
+		<div>
+			<p class="links"><a href={paths.home}>Home</a> <a href={paths.cv}>CV</a> <a href={links.pdf}>PDF</a> <a href={paths.reads}>Reads</a></p>
+			<p class="links"><a {...beside(links.philpeople)}>PhilPeople</a> <a {...beside(links.orcid)}>ORCID</a> <a {...beside(links.linkedin)}>LinkedIn</a></p>
+		</div>
+		<div>
+			<p class="credit">Color: Claude Monet, <a {...beside(links.pourville)}><cite>Low Tide at Pourville, near Dieppe</cite></a>, 1882</p>
+			<p class="edition"><a href={spinoza.href}>{spinoza.label}</a></p>
+		</div>
+		<div>
+			<p class="self">This sentence is set in Newsreader.* <span>* The sentence itself.</span></p>
+			<p class="regress" data-regress>© {year} {person.name}.</p>
+		</div>
+	</div>
+</footer>

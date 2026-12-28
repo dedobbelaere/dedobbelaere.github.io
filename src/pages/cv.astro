@@ -1,0 +1,65 @@
+---
+import Layout from '../design/Layout.astro';
+import { person, links, cvSections, skills, coursework, title, under, venues, smart, toneOf, parts, beside } from '../design/data';
+import { kern } from '../design/kern';
+const main = cvSections.filter((s) => s.id !== 'pizza'), pizza = cvSections.find((s) => s.id === 'pizza')!;
+const sections = [...main, { id: 'skills', title: 'Languages and Skills', entries: [] }, { id: 'coursework', title: 'Graduate Coursework', entries: [] }, pizza];
+/** The languages share one entry, a line each. */
+const tongue = (k: { label: string }) => /^(English|Russian)$/.test(k.label);
+const skillRows = [{ l: 'Languages', v: skills.filter(tongue).map((k) => `${k.label}, ${k.value}`) }, ...skills.filter((k) => !tongue(k)).map((k) => ({ l: k.label, v: [k.value] }))];
+const course = (c: string) => { const m = smart(c).match(/^(.*?) \((.*)\)$/); return m ? { t: m[1], w: m[2] } : { t: smart(c), w: '' }; };
+---
+<Layout title={`CV, ${person.name}`} page="cv" description={`The CV of ${person.name}, Ph.D. student in philosophy at the University of Rochester: research areas, education, talks, teaching, grants and honors, experience and service.`}>
+	<div class="cvtop wet-host">
+		<h1><span data-great set:html={kern('Curriculum Vitae', 'cv')} /></h1>
+		<div class="profiles">
+			<p class="wet-host" data-ways><a href={links.pdf} data-way>PDF Version</a> <i class="rule" aria-hidden="true" /> <a {...beside(links.philpeople)} data-way>PhilPeople</a> <a {...beside(links.orcid)} data-way>ORCID</a> <a {...beside(links.linkedin)} data-way>LinkedIn</a></p>
+			<p class="key">{parts.map((p) => <a href={`#h-${p.at}`} data-tone={p.tone}>{p.name}</a>)}</p>
+		</div>
+		<p class="printname" set:html={kern(person.name, 'nameSmall')} />
+		<p class="printline">{person.email} <span>dedobb.xyz</span> <span>{links.orcid.replace('https://', '')}</span></p>
+	</div>
+
+	<section class="row" data-tone="sea" aria-labelledby="h-areas">
+		<h2 id="h-areas" set:html={kern('Research Areas', 'h2')} />
+		<dl class="body list">
+			<div class="it"><dt class="d">Specialization</dt><dd class="t">{person.aos.join(', ')}</dd></div>
+			<div class="it"><dt class="d">Competence</dt><dd class="t">{person.aoc.join(', ')}</dd></div>
+		</dl>
+	</section>
+
+	{sections.map((s, i) => (
+		<section class={`row s-${s.id}`} data-tone={toneOf(s.id)} aria-labelledby={`h-${s.id}`}>
+			<h2 id={`h-${s.id}`} set:html={kern(s.title, 'h2')} />
+			{s.id === 'skills' ? (
+				<dl class="body list">{skillRows.map((k) => (
+					<div class="it"><dt class="d">{k.l}</dt><dd class="t">{k.v.map((v, n) => <>{n > 0 && <br />}{v}</>)}</dd></div>
+				))}</dl>
+			) : s.id === 'coursework' ? (
+				<div class="body">
+					<p class="cn">{coursework.note}</p>
+					<div class="courses">{coursework.groups.map((g) => (
+						<div><h3>{g.area}</h3><ul>{g.courses.map(course).map((c) => <li>{c.t} <span class="w">({c.w})</span></li>)}</ul></div>
+					))}</div>
+				</div>
+			) : (
+				<ol class="body list">{s.entries.map((e) => {
+					const v = venues(e);
+					return (
+						<li class="it" id={e.id}>
+							<p class="d">{smart(e.dates)}</p>
+							<div>
+								{e.href ? <h3 class="t wet-host" data-ways><a {...beside(e.href)} data-way set:html={title(e)} /></h3> : <h3 class="t" set:html={title(e)} />}
+								{under(e) && <p class="o" set:html={under(e) + (e.detail?.startsWith('$') ? `, ${e.detail}` : '')} />}
+								{v.map((o) => <p class="o">{smart(o.venue)}{v.length > 1 && <span class="vd">, {o.dates}</span>}</p>)}
+								{e.detail && !e.detail.startsWith('$') && <p class="x" set:html={smart(e.detail)} />}
+							</div>
+						</li>
+					);
+				})}</ol>
+			)}
+		</section>
+	))}
+	<p class="coins">Number of coins in pocket available on request.</p>
+	<p class="copyno">This copy is qualitatively identical to every other copy, but numerically distinct.</p>
+</Layout>

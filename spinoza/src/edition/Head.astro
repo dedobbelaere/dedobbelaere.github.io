@@ -1,0 +1,13 @@
+---
+// Not listed by search engines, so that dedobb.xyz is the site people find.
+interface Props { title: string; description?: string; themeColor?: string }
+const { title, description = "Adam DeDobbelaere is a philosopher at the University of Rochester who researches metaphysics and bioethics.", themeColor = '#ffffff' } = Astro.props;
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="theme-color" content={themeColor} />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />

@@ -1,0 +1,113 @@
+---
+import '@fontsource/im-fell-french-canon/index.css';
+import '@fontsource/im-fell-french-canon/400-italic.css';
+import '@fontsource/im-fell-french-canon-sc/index.css';
+import '@fontsource/im-fell-double-pica/index.css';
+import '@fontsource/im-fell-double-pica/400-italic.css';
+import '@fontsource/im-fell-great-primer/index.css';
+import '@fontsource/im-fell-great-primer/400-italic.css';
+import '@fontsource/im-fell-dw-pica/index.css';
+import '@fontsource/im-fell-dw-pica/400-italic.css';
+import '@fontsource/im-fell-dw-pica-sc/index.css';
+import canon from '@fontsource/im-fell-french-canon/files/im-fell-french-canon-latin-400-normal.woff2?url';
+import canonI from '@fontsource/im-fell-french-canon/files/im-fell-french-canon-latin-400-italic.woff2?url';
+import doubleI from '@fontsource/im-fell-double-pica/files/im-fell-double-pica-latin-400-italic.woff2?url';
+import double from '@fontsource/im-fell-double-pica/files/im-fell-double-pica-latin-400-normal.woff2?url';
+import primer from '@fontsource/im-fell-great-primer/files/im-fell-great-primer-latin-400-normal.woff2?url';
+import primerI from '@fontsource/im-fell-great-primer/files/im-fell-great-primer-latin-400-italic.woff2?url';
+import pica from '@fontsource/im-fell-dw-pica/files/im-fell-dw-pica-latin-400-normal.woff2?url';
+import picaI from '@fontsource/im-fell-dw-pica/files/im-fell-dw-pica-latin-400-italic.woff2?url';
+import './style.css';
+import Head from './Head.astro';
+import { kern } from './kern';
+import { graph, links, paths, person, type PageId } from './system';
+
+interface Props { title: string; page: PageId; rail?: boolean }
+const { title, page, rail = true } = Astro.props;
+// The faces seen on opening each page. Its words wait for them, so that no other type is ever seen.
+const first = page === 'home' ? [canon, canonI, double, doubleI, primer, primerI] : [canon, canonI, primer, primerI, pica, picaI];
+const faces = ['400 1em "IM Fell French Canon"', 'italic 400 1em "IM Fell French Canon"', '400 1em "IM Fell Great Primer"', 'italic 400 1em "IM Fell Great Primer"', ...(page === 'home' ? ['400 1em "IM Fell Double Pica"', 'italic 400 1em "IM Fell Double Pica"'] : ['400 1em "IM Fell DW Pica"', 'italic 400 1em "IM Fell DW Pica"'])];
+const pages = { home: paths.home, cv: paths.cv, books: paths.books };
+---
+<!doctype html>
+<html lang="en" class="no-js">
+	<head>
+		<Head title={title} themeColor="#a6bccd" />
+		{first.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+		{/* Here and not in the stylesheet: Chromium decides on it before a linked stylesheet counts. */}
+		<style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+		{/* Between pages the blue cover moves and the name goes with it (style.css, "From page to page"). `landed` resolves when it has arrived. */}
+		<script is:inline define:vars={{ pages }}>
+			(() => {
+				const c = document.documentElement.classList;
+				c.replace('no-js', 'js');
+				const flat = (u) => new URL(u, location.href).pathname.replace(/(index)?(\.html)?\/?$/, '');
+				const which = (u) => Object.keys(pages).find((p) => flat(pages[p]) === flat(u)) || 'other';
+				// When the cover is out of sight the name has nowhere to fly from, or to.
+				const far = () => { const b = document.querySelector('.poster, .cvhead'); if (b && b.getBoundingClientRect().bottom < 40) c.add('far'); };
+				let done;
+				window.landed = new Promise((f) => (done = f));
+				if (!('onpagereveal' in window)) done(false);
+				addEventListener('pagereveal', (e) => {
+					c.remove('going', 'bare', 'far');
+					if (!e.viewTransition) return done(false);
+					const from = window.navigation?.activation?.from?.url, on = ['coming', 'to-' + which(location.href), 'from-' + (from ? which(from) : 'other')];
+					if (scrollY < 1 && !location.hash) on.push('at-top');
+					c.add(...on); far();
+					const end = () => { c.remove(...on, 'far'); done(true); };
+					e.viewTransition.finished.then(end, end);
+				});
+				addEventListener('pageswap', (e) => { if (e.viewTransition) { c.add('going', 'bare'); far(); } });
+				addEventListener('pageshow', (e) => { if (e.persisted) c.remove('going', 'bare', 'far'); });
+			})();
+		</script>
+		{/* The next page is fetched when the pointer rests on its link. */}
+		<script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ urls: Object.values(pages), eagerness: 'moderate' }] })} />
+	</head>
+	<body data-page={page}>
+		<script is:inline define:vars={{ faces }}>
+			(() => {
+				const c = document.documentElement.classList, go = () => c.remove('setting');
+				if (faces.every((f) => document.fonts.check(f))) return;
+				c.add('setting');
+				Promise.all(faces.map((f) => document.fonts.load(f))).then(go, go);
+				setTimeout(go, 1500);
+			})();
+		</script>
+		<a class="skip" href="#main">Skip to the text</a>
+		<slot name="top" />
+		<main id="main" class={`page page-${page}`}>
+			<slot />
+		{rail && <div class="track"><nav class="rail" aria-label="The whole system">
+			<svg class="rail-svg" aria-hidden="true"></svg>
+			<ol class="rail-pages">
+				<li data-p="home"><a href={paths.home} aria-current={page === 'home' ? 'page' : undefined}>Propositions</a></li>
+				<li data-p="cv"><a href={paths.cv} aria-current={page === 'cv' ? 'page' : undefined}>CV</a></li>
+				<li data-p="books"><a href={paths.books} aria-current={page === 'books' ? 'page' : undefined}>Reads</a></li>
+			</ol>
+			<div class="rail-notes" aria-hidden="true"></div>
+		</nav></div>}
+		</main>
+		<aside class="sheet" aria-live="polite" hidden></aside>
+		<footer class="foot">
+			<p class="foot-last" lang="la">Sed omnia præclara tam difficilia, quam rara sunt.</p>
+			<p class="foot-qed" aria-hidden="true" set:html={kern('Q.E.D.', 'italic')} />
+			<div class="foot-row">
+				<p class="foot-mail"><a href={links.email}>{person.email}</a></p>
+				<ul>
+					<li><a href={paths.home}>{person.name}</a></li>
+					<li><a href={paths.cv}>CV</a></li>
+					<li><a href={paths.books}>Reads</a></li>
+					<li><a href={paths.main}>The main site</a></li>
+				</ul>
+				<ul>
+					<li><a href={links.philpeople}>PhilPeople</a></li>
+					<li><a href={links.orcid}>ORCID</a></li>
+					<li><a href={links.linkedin}>LinkedIn</a></li>
+				</ul>
+			</div>
+		</footer>
+		<script type="application/json" id="graph" set:html={JSON.stringify(graph)} />
+		<script>import './client';</script>
+	</body>
+</html>

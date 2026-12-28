@@ -1,0 +1,48 @@
+---
+import Head from './Head.astro';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import roman from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
+import fell from '@fontsource/im-fell-french-canon/files/im-fell-french-canon-latin-400-normal.woff2?url';
+import './style.css';
+import Foot from './Foot.astro';
+import { kern } from './kern';
+import Bay from './Bay.astro';
+import { paths, person, links } from './data';
+interface Props { title: string; page: 'home' | 'cv' | 'reads'; description?: string }
+const { title, page, description = person.intro } = Astro.props;
+---
+<!doctype html>
+<html lang="en" class={page}>
+	<head>
+		{/* Here and not in the stylesheet: Chromium decides on it before a linked stylesheet counts. */}
+		<style is:inline>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+		<Head title={title} description={description} />
+		<link rel="preload" href={fell} as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href={roman} as="font" type="font/woff2" crossorigin />
+		<style is:inline set:html={`@font-face{font-family:'IM Fell French Canon';font-weight:400;font-display:block;src:url(${fell}) format('woff2')}`}></style>
+		{/* What only a script can show is hidden while there are scripts; should one fail to arrive, the page is as it is without. */}
+		<script is:inline>document.documentElement.classList.add('js');addEventListener('error',function(e){if(e.target instanceof HTMLScriptElement&&e.target.type==='module')document.documentElement.classList.remove('js')},true)</script>
+		<script is:inline src="/design/letters.js"></script>
+		<script is:inline src="/design/flight.js"></script>
+		{/* The next page is fetched when the pointer rests on its link, so that the name can set off at once. */}
+		<script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ urls: [paths.home, paths.cv, paths.reads], eagerness: 'moderate' }] })} />
+	</head>
+	<body>
+		<a class="skip" href="#main">Skip to content</a>
+		<header class="top">
+			{page !== 'home' && <p class="nm"><a href={paths.home} set:html={kern(person.name, 'nameSmall')} /></p>}
+			<nav aria-label="Site" id="nav">
+				{page !== 'home' && <a class="hm" href={paths.home}>Home</a>}
+				<a href={paths.cv} aria-current={page === 'cv' ? 'page' : undefined}>{page === 'cv' && <i class="here" />}CV</a>
+				<a href={paths.reads} aria-current={page === 'reads' ? 'page' : undefined}>{page === 'reads' && <i class="here" />}Reads</a>
+				<a class="mail" href={links.email}>{person.email}</a>
+			</nav>
+		</header>
+		<main id="main"><slot /></main>
+		{page === 'home' && <Bay />}
+		<Foot />
+		<span id="newtab" hidden>Opens in a new tab</span>
+		<script>import './client.ts';</script>
+	</body>
+</html>

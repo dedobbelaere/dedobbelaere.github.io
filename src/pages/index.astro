@@ -1,20 +1,43 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE_DESCRIPTION } from '../consts';
+import Layout from '../design/Layout.astro';
+import { statement, sources, person, paths, bio, smart, links, parts, beside } from '../design/data';
+import { kern } from '../design/kern';
+const blocks = [{ c: 'lead', parts: statement.lead }, { c: 'rest', parts: statement.body }];
+const claims = blocks.flatMap((b) => b.parts).filter((p) => typeof p !== 'string');
+/** The first sentence stands for the whole when a claim has many sources. */
+const cut = (t: string) => { const i = t.search(/\.\s/); return i < 0 ? [t, ''] : [t.slice(0, i + 1), t.slice(i + 1)]; };
+/** The people named open beside this page, not in its place. */
+const away = (t: string) => t.replace(/<a href="http/g, '<a target="_blank" rel="noopener" aria-describedby="newtab" href="http');
 ---
+<Layout title={person.name} page="home">
+	<section class="poster wet-host" data-home aria-label="Statement">
+		<div class="mast"><h1><span data-great set:html={kern(person.name, 'name')} /></h1></div>
+		<div class="post">
+			<p>Ph.D. student in philosophy</p>
+			<dl><div><dt>Specialization</dt> <dd>{person.aos.join(', ')}</dd></div><div><dt>Competence</dt> <dd>{person.aoc.join(', ')}</dd></div></dl>
+			<div class="key" data-key role="group" aria-label="Highlight by kind of work">{parts.map((p) => <button type="button" data-tone={p.tone} aria-pressed="false">{p.name}</button>)}</div>
+		</div>
+		<div class="argument">
+			<div class="statement">{blocks.map((b) => <p class={b.c}>{b.parts.map((p) => typeof p === 'string' ? <Fragment>{p}</Fragment> : <Fragment><a class="claim" href={sources[p.cites[0] - 1].href} data-claim={p.n} data-tone={p.tone} data-cites={p.cites.join(' ')} aria-describedby={p.cites.map((n) => `src${n}`).join(' ')}>{p.text}</a><span class="af" data-tone={p.tone}>{p.after}<sup aria-hidden="true">{p.range}</sup></span></Fragment>)}</p>)}</div>
+			<p class="vh" aria-live="polite" data-said></p>
+			<div class="notes" data-notes><ol aria-label="Sources, from the CV">{sources.map((q) => { const [a, z] = cut(q.why); return (
+				<li class="src" data-src={q.n} data-tone={q.tone}>
+					<a id={`src${q.n}`} {...beside(q.href)}><span class="n" aria-hidden="true">{q.n}</span><Fragment set:html={q.name} />{q.more ? <><span class="sh">{q.end}</span><span class="mr" set:html={q.more + q.end} /></> : q.end}{q.year && <span class="yr">, {q.year}</span>}</a>
+					<div class="em">
+						{q.meta.map((l) => <p class="eo" set:html={l} />)}
+						{claims.filter((c) => q.id === 'coursework' && c.cites.includes(q.n)).map((c) => <p class="eo" data-for={c.n}>{c.courses}</p>)}
+						{a && <p class="ex"><Fragment set:html={a} />{z && <span class="xx" set:html={z} />}</p>}
+					</div>
+				</li>
+			); })}</ol></div>
+			<section class="bio" aria-labelledby="h-bio">
+				<h2 id="h-bio" set:html={kern('Biography', 'h2')} />
+				{bio.map((p) => <p set:html={away(smart(p))} />)}
+			</section>
+		</div>
+	</section>
 
-<BaseLayout title="Home" headerTitle="About Me">
-	<div class="post">
-		<p>
-		I was born in Chicago, Illinois and raised in the suburbs. I did my undergraduate degree at the University of Wisconsin-Madison, where I majored in philosophy and graduated with Comprehensive Honors, earning both Honors in the Major and Honors in the Liberal Arts. I wrote my undergraduate thesis on Spinoza's modal metaphysics in the <em>Ethics</em> under the supervision of <a href="https://sites.google.com/a/wisc.edu/james-messina" target="_blank">James Messina</a>.
-		</p>
-		<p>
-		After undergrad I worked at Epic Systems in Verona, Wisconsin for two years. I was a project manager on the population health team, where most of my projects were related to value-based care programs and Medicare Advantage contracts. During this time I also served as an ethics consultant for the artificial intelligence and machine learning team. Working as an ethics consultant reminded me how much I missed philosophy, so I left Epic and applied to graduate school. I was lucky to be accepted to the University of Rochester, where I am now a student. My advisor is <a href="https://www.sas.rochester.edu/phl/people/faculty/audi_paul/index.html" target="_blank">Paul Audi</a>. I also work with <a href="https://www.urmc.rochester.edu/people/112363425-jonathan-c-herington" target="_blank">Jonathan Herington</a> on bioethics.
-		</p>
-		<p>
-			Elsewhere on this site you can find my CV and a collection of recommended books.
-		</p>
-		<p>
-			Site images are Monet's <a href="https://www.clevelandart.org/art/1947.196" target="_blank"><i>Low Tide at Pourville</i></a> and <a href="https://commons.wikimedia.org/w/index.php?title=File:Claude_Monet_-_The_Water_Lilies_-_The_Clouds_-_Google_Art_Project.jpg&oldid=1206036018" target="_blank"><i>Water Lillies - The Clouds</i>.</a>
-	</div>
-</BaseLayout>
+	<nav class="ways wet-host" data-ways aria-label="More">
+		<a href={paths.cv} data-way set:html={kern('Curriculum Vitae', 'cv')} /> <a href={links.pdf} data-way set:html={kern('PDF', 'ways300')} /> <a href={paths.reads} data-way set:html={kern('Reads', 'ways300')} />
+	</nav>
+</Layout>

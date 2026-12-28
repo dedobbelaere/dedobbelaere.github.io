@@ -1,0 +1,540 @@
+/* More Geometrico. Fell types, each cut near its own size. No bold anywhere: size, italic and space do the work. */
+:root {
+	--blue: #a6bccd;
+	--blue-line: #8ba6bd;
+	--ink: #15130f;
+	--red: #bf2410;
+	--cut: #56636e; /* lines cut into the title-page letters */
+	--white: #fff;
+	--canon: 'IM Fell French Canon', 'IM Fell Double Pica', Georgia, serif;
+	--canon-sc: 'IM Fell French Canon SC', 'IM Fell French Canon', Georgia, serif;
+	--double: 'IM Fell Double Pica', 'IM Fell French Canon', Georgia, serif;
+	--primer: 'IM Fell Great Primer', 'IM Fell Double Pica', Georgia, serif;
+	--pica: 'IM Fell DW Pica', 'IM Fell Double Pica', Georgia, serif;
+	--pica-sc: 'IM Fell DW Pica SC', 'IM Fell DW Pica', Georgia, serif;
+	--m: clamp(1rem, 2vw, 2.25rem);
+	--thread: 17rem;
+	--lab: 6rem;
+	--rail: 22rem;
+}
+html { font-size: clamp(16px, calc(0.5vw + 8.8px), 20px); font-synthesis: none; -webkit-text-size-adjust: 100%; scroll-padding-top: 28vh; }
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; font-weight: 400; }
+ul, ol { list-style: none; }
+img, svg { display: block; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+body { background: var(--white); color: var(--ink); font: 400 1.25rem/1.45 var(--pica); font-variant-ligatures: common-ligatures; position: relative; overflow-x: clip; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+::selection { background: var(--blue); color: var(--ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: var(--m); top: -4rem; z-index: 20; background: var(--white); padding: 0.75rem 1rem; }
+.skip:focus { top: 0.75rem; }
+
+/* ---------- Title page ---------- */
+.poster { --W: min(calc(100vw - 2 * var(--m)), 182svh - 21.9rem); position: relative; z-index: 3; min-height: 100svh; background: var(--blue); overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center; padding: clamp(1rem, 3svh, 2.25rem) var(--m) 1.1rem; }
+.name { position: relative; z-index: 1; width: var(--W); font-family: var(--canon); line-height: 1; white-space: nowrap; display: flex; flex-direction: column; align-items: center; }
+.n1, .n2 { display: block; line-height: 0.7; padding-top: 0.02em; }
+.n1 { transform: translateX(0.012em); font-size: calc(var(--W) / 2.911); letter-spacing: -0.004em; }
+.n2 { font-size: calc(var(--W) / 7.975); margin-top: 0.2em; }
+.hy, .br { display: none; }
+.device { position: relative; width: var(--W); height: 0; margin-top: clamp(1.4rem, 3.6svh, 2.4rem); cursor: crosshair; }
+.device::before { content: ''; position: absolute; z-index: 4; left: 0; right: 0; top: -1.6rem; height: 3.2rem; }
+.device:focus-visible { outline: none; }
+.device:focus-visible .fig-rule { outline: 2px solid var(--ink); outline-offset: 12px; }
+.fig { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; overflow: visible; pointer-events: none; }
+/* The name is never crossed. Threads run behind it; over it they are blended by `lighten`, so they vanish on the paper and appear only in the ink. */
+.fig-back { z-index: 0; }
+.fig-cut { z-index: 2; mix-blend-mode: lighten; }
+.arc { fill: none; stroke-width: 1; }
+.fig-back .arc { stroke: var(--blue-line); }
+.fig-cut .arc { stroke: var(--cut); }
+.fig-back .arc.lit { stroke: var(--red); stroke-width: 1.5; }
+.fig-cut .arc.lit { stroke: var(--red); stroke-width: 0.6; }
+.fig-rule { z-index: 3; position: absolute; left: 0; right: 0; top: -1px; height: 2px; pointer-events: none; }
+.fig-rule::before { content: ''; position: absolute; inset: 0; background: var(--red); transform: scaleX(var(--drawn, 1)); transform-origin: 0 0; }
+/* The figure waits for client.ts to construct it, but not forever. */
+.js .device:not(.made) :is(.fig, .fig-rule) { visibility: hidden; animation: made 0s 4s forwards; }
+@keyframes made { to { visibility: visible; } }
+.fp { position: absolute; top: -2px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--red); font-style: normal; }
+.fp.on { width: 13px; height: 13px; margin-left: -6.5px; top: -5.5px; }
+.fp.me { background: var(--ink); }
+.fp b { display: none; font: italic 1.5rem/1 var(--double); position: absolute; top: 0.95rem; left: 50%; transform: translateX(calc(-50% + var(--dx, 0px))); }
+.fp.on b { display: block; }
+.fp.mute b { display: none; }
+.legend { margin-top: clamp(2.3rem, 5svh, 3.2rem); font: 1.35rem/1.35 var(--primer); max-width: 72rem; height: 2.7em; margin-bottom: -0.85em; text-wrap: balance; }
+.legend-k { font-style: italic; margin-right: 0.3em; }
+.legend-c { font-style: italic; font-kerning: none; }
+.pyramid { margin-block: auto; padding-block: 0.4rem 0.6rem; display: flex; flex-direction: column; align-items: center; }
+.pyramid span { display: block; }
+.y1 { font: italic clamp(1.5rem, min(3.1vw, 4.8svh), 3.4rem)/1.1 var(--canon); }
+.y2 { font: 1.35rem/1.5 var(--primer); }
+.y3 { font: clamp(2.2rem, min(4.4vw, 6.4svh), 5rem)/0.95 var(--canon); letter-spacing: 0.06em; margin-right: -0.06em; }
+.y4 { font: clamp(1.7rem, min(2.8vw, 4.4svh), 3.1rem)/1.2 var(--canon); }
+.imprint { width: var(--W); border-top: 1px solid var(--ink); padding-top: 0.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 2rem; font: 1.6rem/1.2 var(--double); }
+.imprint p { font-style: italic; }
+.imprint nav { display: flex; gap: 0 2.5rem; }
+.imprint a { padding: 0.6rem 0; }
+
+/* ---------- From page to page ---------- */
+.setting:not(.coming) :is(.poster, .cvhead, .page, .foot) > * { visibility: hidden; }
+/* The words on the cover go first; then the cover itself moves to its place on the next page, and the name with it. */
+:where(.poster > :not(.name), .cvmeta, .cvtitle, .mount > *) { transition: opacity 0.28s ease; } /* :where, so that the shelf keeps its own pace */
+.going :is(.poster > :not(.name), .cvhead > .cvmeta, .cvtitle, .mount > *) { opacity: 0 !important; transition: opacity 0.12s linear; }
+.coming :is(.poster > :not(.name), .cvhead > .cvmeta, .cvtitle, .mount > *) { opacity: 0 !important; transition: none; }
+.bare * { transition: none !important; }
+:is(.going, .coming) :is(.poster, .cvhead, .mount) { view-transition-name: cover; }
+:is(.going, .coming):not(.far) :is(.n1, .cvname a span:first-child) { view-transition-name: forename; }
+:is(.going, .coming):not(.far) :is(.n2, .cvname a span:last-child) { view-transition-name: surname; }
+.far:is(.going, .coming) :is(.name, .cvname a) { opacity: 0; }
+@media screen and (max-width: 759px) {
+	/* the surname is broken on one page and whole on the other: it does not fly, but goes and comes with the words */
+	:is(.going, .coming) :is(.n2, .cvname a span:last-child) { view-transition-name: none; opacity: 0; }
+}
+::view-transition-group(*) { animation-duration: 0.62s; animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+/* One name makes way before the other comes through, so that they never cross. */
+.to-cv::view-transition-group(forename), .to-home::view-transition-group(surname) { animation-duration: 0.42s; }
+.to-cv::view-transition-group(surname), .to-home::view-transition-group(forename) { animation-duration: 0.44s; animation-delay: 0.18s; }
+::view-transition-image-pair(*) { isolation: auto; }
+::view-transition-old(*), ::view-transition-new(*) { mix-blend-mode: normal; }
+::view-transition-old(root) { animation: gone 0.2s linear both; }
+::view-transition-new(root) { animation: come 0.24s 0.1s linear both; }
+.to-home.at-top::view-transition-old(root) { animation: none; } /* the cover closes over the old page */
+.to-home.at-top::view-transition-new(root) { display: none; }
+::view-transition-old(cover) { display: none; }
+::view-transition-new(cover) { animation: none; width: 100%; height: 100%; object-fit: fill; }
+/* Of the two sizes of the name only the larger is shown, all the way, so it is never blurred or doubled. */
+::view-transition-old(forename), ::view-transition-old(surname) { display: none; }
+::view-transition-new(forename), ::view-transition-new(surname) { animation: none; }
+.from-home.to-cv::view-transition-old(forename), .from-home.to-cv::view-transition-old(surname) { display: block; animation: none; }
+.from-home.to-cv::view-transition-new(forename), .from-home.to-cv::view-transition-new(surname) { display: none; }
+::view-transition-old(forename):only-child, ::view-transition-old(surname):only-child, ::view-transition-old(cover):only-child { display: block; animation: gone 0.16s linear both; }
+::view-transition-new(forename):only-child, ::view-transition-new(surname):only-child, ::view-transition-new(cover):only-child { animation: come 0.26s 0.34s linear both; }
+@keyframes gone { to { opacity: 0; } }
+@keyframes come { from { opacity: 0; } }
+
+/* ---------- The text and its margin ---------- */
+.page { position: relative; }
+.page-home, .page-cv { padding: 0 var(--rail) 8rem var(--thread); }
+.idle, .wipe { position: absolute; left: 0; pointer-events: none; }
+.idle { top: 0; width: var(--thread); height: 100%; overflow: visible; }
+.idle path { fill: none; stroke: var(--blue-line); stroke-width: 1; }
+.wipe { width: calc(var(--thread) + 5px); overflow: hidden; z-index: 1; }
+.wipe svg { position: absolute; left: 0; top: 0; width: 100%; overflow: visible; }
+.wipe path { fill: none; stroke: var(--red); stroke-width: 2.25; }
+.wipe circle { fill: var(--red); }
+
+.big { font: italic clamp(4rem, 9vw, 9.5rem)/0.9 var(--canon); letter-spacing: -0.015em; }
+.set .big { margin: 0 0 3.5rem -0.06em; padding-top: 7.5rem; white-space: nowrap; }
+.item { display: grid; grid-template-columns: var(--lab) minmax(0, 41rem); padding-block: 0 3.4rem; align-items: baseline; }
+.lab a { font: italic 2.4rem/1 var(--double); text-decoration: none; display: inline-block; padding: 0.3rem 0.6rem 0.3rem 0.35rem; margin-left: 0; }
+.st { font: 2.05rem/1.26 var(--double); text-wrap: pretty; hanging-punctuation: first; }
+.st em { font-style: italic; }
+.dem { font: 1.4rem/1.42 var(--primer); margin-top: 0.8rem; max-width: 35rem; text-wrap: pretty; }
+.dem > i:first-child { margin-right: 0.15em; }
+.qed { white-space: nowrap; }
+.def { padding-bottom: 1.6rem; }
+.def .body { display: grid; grid-template-columns: 12.5rem 1fr; gap: 0 1.5rem; align-items: baseline; }
+.term { font: italic 1.4rem/1.3 var(--primer); }
+.cite { color: var(--red); font-style: normal; text-decoration: none; padding: 0.35em 0.12em; margin: 0 -0.12em; white-space: nowrap; }
+.cite:hover, .cite.on { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* Picking out */
+.item, .row, .big, .parthead, .idle { transition: opacity 0.18s linear; }
+.focus-hard :is(.item, .row):not(.on), .focus-hard :is(.big, .parthead, .partnote, .idle) { opacity: 0.2; }
+.me > .lab a, .on > .lab a { color: var(--red); }
+
+/* ---------- Rail ---------- */
+.track { position: absolute; right: 0; top: 0; bottom: 0; width: calc(var(--rail) - 1rem); pointer-events: none; }
+.rail { position: sticky; top: 0; pointer-events: auto; height: 100vh; height: 100svh; }
+.rail-svg { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.rail-svg path { fill: none; stroke: var(--blue-line); stroke-width: 1; }
+.rail-svg path.r { stroke: var(--red); stroke-width: 2; animation: tie 0.4s ease; }
+.rail-svg circle { fill: var(--blue-line); }
+.rail-svg circle.in { fill: var(--ink); }
+.rail-svg circle.r { fill: var(--red); }
+.rail-pages a { position: absolute; right: 9.5rem; font: italic 1.4rem/1 var(--primer); text-decoration: none; padding: 0.7rem 0.5rem; transform: translateY(-50%); }
+.rail-pages a[aria-current] { font-style: normal; }
+.rail-pages a:hover { color: var(--red); }
+.rail-pages a { transition: opacity 0.15s linear; }
+.has-notes .rail-pages a { opacity: 0; pointer-events: none; }
+.rail-notes p { position: absolute; right: 9.6rem; width: 11.2rem; text-align: right; font: 1.15rem/1.15 var(--pica); text-wrap: balance; pointer-events: none; }
+.rail-notes p b { font-weight: 400; font-style: italic; color: var(--red); }
+.rail-notes p.me { font-style: italic; }
+
+/* ---------- CV ---------- */
+.cvhead { --W: calc(100vw - 2 * var(--m)); position: relative; z-index: 3; background: var(--blue); padding: 1.6rem var(--m) 1.3rem; overflow: hidden; }
+.cvname a { display: flex; justify-content: space-between; text-decoration: none; font: calc(var(--W) / 11.33)/0.76 var(--canon); white-space: nowrap; }
+.cvhead h1 { display: contents; }
+.cvname a span { line-height: 0.74; padding-bottom: 0.02em; } /* the baseline sits as on the title page, so the name can pass from one to the other */
+.cvname a span:first-child { letter-spacing: -0.004em; }
+.cvtitle { display: block; font: italic clamp(2.4rem, 4.6vw, 5.2rem)/1 var(--canon); }
+.cvhead { display: grid; grid-template-columns: 1fr auto; gap: 1.6rem 2rem; align-items: end; }
+.cvname a { grid-column: 1 / -1; }
+.cvmeta { display: flex; gap: 2.5rem; font: 1.3rem/1.5 var(--primer); }
+.page-cv { padding-top: 1rem; --lab: 4.9rem; }
+.part { padding-top: 1.9rem; }
+.parthead { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; border-bottom: 1px solid var(--ink); padding-bottom: 0.25rem; margin-bottom: 0.4rem; max-width: 54rem; }
+
+.parthead h2 { font: 2.25rem/1.05 var(--canon); letter-spacing: -0.005em; text-wrap: balance; }
+.pars { font: italic 1.25rem/1 var(--pica); white-space: nowrap; }
+.partnote { font: italic 1.2rem/1.4 var(--pica); margin: 0 0 0.6rem calc(var(--lab) + 9rem); }
+.row { display: grid; grid-template-columns: var(--lab) 9rem minmax(0, 1fr); align-items: baseline; padding-block: 0.3rem; max-width: 54rem; }
+.row .lab a { font: italic 1.4rem/1.2 var(--primer); padding: 0.2rem 0.5rem 0.2rem 0.3rem; }
+.when { font: 1.2rem/1.3 var(--pica); padding-right: 0.8rem; }
+.ti { font: 1.5rem/1.22 var(--primer); text-wrap: pretty; }
+.or { font: italic 1.2rem/1.36 var(--pica); text-wrap: pretty; }
+.or em { font-style: normal; }
+.de { font: 1.2rem/1.4 var(--pica); max-width: 37rem; margin-top: 0.15rem; text-wrap: pretty; }
+.by { font: 1.2rem/1.36 var(--pica); font-style: normal; }
+.courses { font: 1.2rem/1.4 var(--pica); columns: 2 13rem; column-gap: 1.5rem; }
+.courses li { break-inside: avoid; padding-left: 1em; text-indent: -1em; }
+
+/* ---------- Books ---------- */
+.page-books { padding: 0; }
+.cat { position: relative; display: grid; grid-template-columns: 17rem 7.5rem 34rem minmax(0, 1fr); min-height: 100vh; min-height: 100svh; }
+.cat-side { padding: 1.1rem 0 1.5rem var(--m); display: flex; flex-direction: column; }
+.cat-nav { font: 1.2rem/1.4 var(--pica); display: flex; gap: 1.1rem; white-space: nowrap; }
+.cat .big { font-size: 5.6rem; margin: 1.6rem 0 0.9rem -0.04em; }
+.cat-intro { font: 1.13rem/1.36 var(--pica); text-wrap: pretty; }
+.subjects { margin-top: auto; padding-top: 1.5rem; text-align: right; }
+.subjects button { font: italic 1.25rem/1.42 var(--primer); }
+.subjects button:hover, .subjects .on button { color: var(--red); }
+.cat-list { grid-column: 3; padding: 1.1rem 1.5rem 1.5rem 0; }
+.cat-list ol { height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+.cat-list a { display: flex; align-items: baseline; gap: 0.7rem; text-decoration: none; white-space: nowrap; line-height: 1.24; }
+.bt { font: 1.4rem/1.24 var(--primer); }
+.ba { font: italic 1.15rem/1.24 var(--pica); }
+.cat-list a:hover .bt, .cat-list :is(.me, .near) .bt { color: var(--red); }
+/* a title pointed at is underlined, as every link here is */
+.cat-list .bt { text-decoration: underline 1px transparent; text-underline-offset: 0.16em; transition: text-decoration-color 0.25s ease; }
+.cat-list a:is(:hover, :focus-visible) .bt { text-decoration-color: var(--red); }
+.cat-threads { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.cat-threads path { fill: none; stroke: var(--blue-line); stroke-width: 1; transition: stroke 0.4s ease, stroke-width 0.4s ease, opacity 0.4s ease; }
+.cat-threads path.r { stroke: var(--red); stroke-width: 2; }
+@keyframes tie { from { stroke: var(--blue-line); stroke-width: 1; } }
+.mount { background: var(--blue); position: relative; }
+/* The stage and the shelf. Every cover is printed in the page's own ink on its own paper (print.ts).
+   --w: the open cover, which never moves. The shelf takes the rest of the width, in as many rows as keep each slice about 20px wide or more. */
+.stand { container-type: size; --in: 1.4rem; --gap: 0.6rem; }
+.bay { --all: calc(100cqw - 2 * var(--in)); --ratio: 0.655; --w: min(calc(var(--all) - var(--gap) - 7.4rem), calc((100cqh - 12.5rem) * var(--ratio)));
+	display: grid; grid-template-columns: var(--w) minmax(0, 1fr); column-gap: var(--gap); height: calc(var(--w) / var(--ratio)); margin: var(--in) var(--in) 0; }
+.stage { container-type: size; position: relative; overflow: hidden; }
+.face { position: absolute; inset: 0; overflow: hidden; background: var(--blue); }
+.roll { position: absolute; inset: 0; display: flex; }
+.face, .roll { will-change: transform; } /* always their own layers, so nothing is rebuilt when a drawing ends */
+.face a { --cw: 100cqw; --wd: calc(100cqw / var(--k, 1)); flex: 1 1 0; }
+.face a + a { border-left: 1px solid var(--blue); }
+.shelf { container-type: size; }
+.plates { --rows: 5; --per: var(--c5); --rg: 0.45rem; display: grid; grid-template-columns: repeat(var(--per), minmax(0, 1fr)); grid-auto-rows: calc((100cqh - (var(--rows) - 1) * var(--rg)) / var(--rows)); row-gap: var(--rg); overflow: hidden; touch-action: pan-y; cursor: pointer; }
+@container (min-width: 150px) { .plates { --rows: 4; --per: var(--c4); } }
+@container (min-width: 200px) { .plates { --rows: 3; --per: var(--c3); } }
+@container (min-width: 290px) { .plates { --rows: 2; --per: var(--c2); } }
+.plates li { position: relative; justify-self: start; --wd: calc(100cqw / var(--per)); width: var(--wd); --cw: calc((100cqh - (var(--rows) - 1) * var(--rg)) / var(--rows) * 0.655); }
+.plates a { position: absolute; inset: 0 1px 0 0; }
+/* A cut shows part of a cover, centered on its liveliest strip (--at) but never past its edges. */
+.cut { display: block; position: relative; overflow: hidden; background: var(--blue); }
+.cut :is(img, canvas) { --iw: max(var(--cw), var(--wd)); position: absolute; top: 0; left: 0; width: var(--iw); height: 100%; max-width: none; object-fit: cover; transform: translateX(calc(var(--wd) / 2 - clamp(var(--wd) / 2, var(--at, 0.5) * var(--iw), var(--iw) - var(--wd) / 2))); }
+.cut img { filter: grayscale(1) brightness(1.18) contrast(1.12); mix-blend-mode: multiply; } /* until print.ts has done it properly */
+.inked img { filter: none; mix-blend-mode: normal; }
+.face canvas { transition: opacity 0.7s ease; }
+.face .live canvas { opacity: 0; }
+.stage::after, .plates a::after { content: ''; position: absolute; inset: 0; border: solid var(--ink); border-width: 1px 0; opacity: 0.45; pointer-events: none; }
+.stage::after { border-width: 1px; }
+/* the books now on the stage are marked on the shelf */
+.plates .out a::after { border-bottom: 4px solid var(--red); opacity: 1; }
+/* A new cover is drawn across from the shelf, slowly enough to follow; DRAW in client.ts is the same length. */
+.face.new { animation: draw 0.9s cubic-bezier(0.6, 0, 0.2, 1) both; }
+.face.new .roll { animation: hold 0.9s cubic-bezier(0.6, 0, 0.2, 1) both; } /* the cover stands still while its edge travels */
+.face.new::before { content: ''; position: absolute; z-index: 1; inset: 0; border-left: 2px solid var(--red); animation: edge 0.9s linear both; pointer-events: none; }
+@keyframes draw { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes hold { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes edge { 0%, 70% { opacity: 1; } to { opacity: 0; } }
+.cap { transition: opacity 0.24s ease; }
+.cap.off { opacity: 0; }
+.cap { margin: 1.1rem 1.4rem 0; }
+.cap-t { font: 2.4rem/1.05 var(--canon); text-wrap: balance; }
+.cap-t i { color: inherit; margin-right: 0.15em; }
+.cap-a { font: italic 1.4rem/1.3 var(--primer); margin-top: 0.2rem; }
+.cap-c { font: 1.2rem/1.35 var(--pica); margin-top: 0.35rem; }
+.cap-s { font: 1.2rem/1.42 var(--pica); margin-top: 0.7rem; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; text-wrap: pretty; }
+.cap .cite { color: var(--ink); text-decoration: underline; text-decoration-color: var(--red); }
+.cat-list li, .subjects li { transition: opacity 0.4s ease; }
+.picking .cat-threads path:not(.r) { opacity: 0.35; }
+.picking :is(.cat-list li, .subjects li):not(.on, .near) { opacity: 0.25; }
+.open { position: absolute; inset: 0; background: var(--blue); overflow-y: auto; padding: 1.4rem 2rem 2.5rem; }
+/* The cover travels to its place (client.ts); the words follow it in, and go first on the way back. */
+:is(.open, .plate-dialog) :is(.shut, .schol > div > *) { animation: appear 0.5s ease 0.34s backwards; }
+:is(.open, .plate-dialog) .schol > div > :nth-child(n + 3) { animation-delay: 0.46s; }
+:is(.open, .plate-dialog).next .shut { animation: none; }
+:is(.open, .plate-dialog).next .schol > div > * { animation-delay: 0s; animation-duration: 0.35s; }
+@keyframes appear { from { opacity: 0; transform: translateY(0.5rem); } }
+.leaving { pointer-events: none; }
+:is(.open, .plate-dialog).leaving :is(.shut, .schol > div > *) { animation: vanish 0.24s ease forwards; }
+@keyframes vanish { to { opacity: 0; } }
+.plate { display: block; position: relative; will-change: transform; }
+.plate img { display: block; }
+.plate canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.plate-dialog::backdrop { background: none; }
+.plates, .stage { -webkit-tap-highlight-color: transparent; }
+.plate-dialog[open] { animation: ground 0.4s ease; }
+.plate-dialog.leaving { animation: unground 0.45s ease 0.1s forwards; }
+@keyframes ground { from { background-color: transparent; } }
+@keyframes unground { to { background-color: transparent; } }
+.schol img { width: 100%; height: auto; }
+.scholia { padding: 4rem var(--m); display: grid; gap: 3rem; }
+.js .scholia { display: none; }
+.schol { display: grid; grid-template-columns: 12rem minmax(0, 38rem); gap: 2rem; }
+.schol h3 { font: 2.6rem/1.02 var(--canon); text-wrap: balance; outline: none; }
+.sa { font: italic 1.5rem/1.3 var(--primer); margin: 0.3rem 0 1rem; }
+.sp { font: 1.25rem/1.42 var(--pica); text-wrap: pretty; margin-bottom: 0.7em; }
+.sc { font: italic 1.2rem/1.4 var(--pica); }
+.open .schol { display: grid; grid-template-columns: 45% minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 1.5rem; }
+.open .schol > div { display: contents; }
+.open .shut { margin-bottom: 1rem; }
+.open .plate { grid-area: 1 / 1 / 3 / 2; align-self: start; margin-bottom: 1.5rem; }
+.open .schol h3 { font-size: 2.25rem; }
+.open .sp, .open .sc { grid-column: 1 / -1; }
+.open .sa { margin-bottom: 0; }
+.open .cite, .plate-dialog .cite, .foot .cite { color: var(--ink); text-decoration: underline; text-decoration-color: var(--red); }
+.shut { font: italic 1.4rem/1 var(--primer); text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 0.16em; min-height: 44px; display: inline-flex; align-items: center; margin-bottom: 1.4rem; margin-right: 1.5rem; }
+.plate-dialog { border: 0; padding: 1rem 1.25rem 3rem; background: var(--blue); color: var(--ink); width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; }
+.plate-dialog .schol { display: block; }
+.plate-dialog .plate { width: 62vw; max-width: 20rem; margin: 0 auto 1.5rem; }
+
+/* What a citation of the CV or the title page refers to, beside the citation. Its red edge is drawn out from the citation. */
+.gloss { position: fixed; z-index: 5; left: 0; top: 0; width: max-content; max-width: min(23rem, calc(100vw - 2rem)); padding: 0.85rem 1.1rem 1rem; background: var(--white); border: 1px solid var(--ink); border-top: 0; color: var(--ink); animation: gloss 0.18s ease; }
+.gloss::before { content: ''; position: absolute; left: -1px; right: -1px; top: 0; height: 2px; background: var(--red); transform-origin: var(--x, 0) 0; animation: rule 0.32s cubic-bezier(0.35, 0, 0.2, 1); }
+.gloss.up { border-top: 1px solid var(--ink); border-bottom: 0; }
+.gloss.up::before { top: auto; bottom: 0; }
+.gl-h { font: italic 1.15rem/1.3 var(--pica); }
+.gl-h i { color: var(--red); margin-right: 0.35em; }
+.gl-t { font: 1.4rem/1.25 var(--primer); margin-top: 0.2rem; text-wrap: pretty; }
+.gl-t + .gl-d { margin-top: 0.4rem; }
+.gl-d { font: 1.15rem/1.35 var(--pica); }
+.gl-go { display: none; font: 1.3rem/1 var(--primer); }
+.gloss.held .gl-go { display: block; }
+.gl-go a { display: inline-block; padding: 0.9rem 0 0.3rem; }
+@keyframes gloss { from { opacity: 0; } }
+@keyframes rule { from { transform: scaleX(0); } }
+
+.courses .who { white-space: nowrap; }
+
+/* ---------- Foot ---------- */
+.foot { position: relative; z-index: 3; background: var(--blue); overflow: hidden; padding: 0 var(--m) 1.4rem; }
+.foot-qed { font: italic 27vw/0.92 var(--canon); text-align: center; letter-spacing: -0.02em; padding-bottom: 0.13em; white-space: nowrap; user-select: none; position: relative; overflow: clip; }
+/* It stands under the tail of the Q, and is just large enough to reach the tops of the letters. */
+.foot-qed .fig { bottom: 0.01em; left: calc(50% - 1.43em); width: 2.95em; }
+.foot-last { font: italic clamp(1.5rem, 2.6vw, 2.8rem)/1.15 var(--canon); text-align: center; text-wrap: balance; padding: 3rem 0 0; }
+.foot-row { border-top: 1px solid var(--ink); padding-top: 1rem; display: grid; grid-template-columns: 1fr auto auto; gap: 1rem 4rem; font: 1.4rem/1.5 var(--primer); }
+.foot-mail { font: 2rem/1.2 var(--double); }
+
+.sheet { display: none; }
+
+@media screen and (max-width: 1180px) {
+	:root { --thread: 8rem; --rail: 4.5rem; }
+	.rail-pages, .rail-notes { display: none; }
+	.def .body { grid-template-columns: 1fr; }
+	.cat { grid-template-columns: 15rem 5rem minmax(0, 1fr); min-height: 0; }
+	.cat-list a { white-space: nowrap; }
+	.bt { font-size: 1.3rem; }
+	.ba { font-size: 1.125rem; }
+	.mount { grid-column: 1 / -1; padding: 1.5rem var(--m) 2rem; }
+	.stand { height: min(70svh, 44rem); }
+	.page-cv { --lab: 4rem; }
+	.row { grid-template-columns: var(--lab) 8.8rem minmax(0, 1fr); }
+	.courses { columns: 1; }
+}
+
+@media screen and (max-width: 1180px) {
+	.sheet:not([hidden]) { display: block; position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; max-height: 62svh; overflow-y: auto; background: var(--blue); border-top: 2px solid var(--red); padding: 0.6rem var(--m) 1.2rem; }
+	.sheet .shut { float: right; margin: 0; }
+	.sheet-t { font: 1.7rem/1.2 var(--double); padding-top: 0.6rem; }
+	.sheet-t i { margin-right: 0.3em; }
+	.sheet-h { font: italic 1.2rem/1 var(--pica); margin-top: 1rem; clear: both; }
+	.sheet li { display: grid; grid-template-columns: 3.6rem 1fr; align-items: baseline; font: 1.3rem/1.25 var(--primer); border-bottom: 1px solid var(--blue-line); }
+	.sheet li .cite { padding: 0.65rem 0; margin: 0; color: var(--ink); text-decoration: underline; text-decoration-color: var(--red); }
+	.sheet-go { display: inline-block; font: 1.4rem/1 var(--primer); padding: 1rem 0 0.4rem; }
+}
+@media screen and (max-width: 759px) {
+	:root { --thread: 2.9rem; --rail: 1.1rem; --m: 1.1rem; }
+	html { scroll-padding-top: 20vh; }
+	.track { display: none; }
+	/* title page: the surname is broken over two lines, as a compositor would have broken it */
+	.poster { --W: calc(100vw - 2 * var(--m)); padding-top: 1.5rem; }
+	.n2 { font-size: calc(var(--W) / 4.529); margin-top: 0; line-height: 0.7; }
+	.n2 > span:first-child { font-size: calc(var(--W) / 3.674); }
+	.hy { display: inline; font-size: calc(var(--W) / 3.674); }
+	.br { display: inline; }
+	.n2 > span { display: inline-block; margin-top: 0.14em; }
+	.device { margin-top: 1.7rem; touch-action: pan-y; }
+	:root { --cut: #414b53; }
+	.arc { stroke-width: 0.6; }
+	.fig-back .arc.lit { stroke-width: 0.8; }
+	.fig-cut .arc.lit { stroke-width: 0.35; }
+	.fp { width: 3px; height: 3px; margin-left: -1.5px; top: -0.5px; }
+	.fp.on { width: 9px; height: 9px; margin-left: -4.5px; top: -3.5px; }
+	.fp b { font-size: 1.15rem; top: 0.8rem; }
+	.legend { font-size: 1.2rem; line-height: 1.3; margin-top: 2.6rem; height: 5.2em; margin-bottom: 0; }
+	.y1 { font-size: 2.35rem; line-height: 1.02; text-wrap: balance; }
+	.y2 { margin-top: 0.4rem; }
+	.y3 { font-size: calc(var(--W) / 8.18); }
+	.y4 { font-size: 2rem; }
+	.imprint { justify-content: center; font-size: 1.35rem; }
+	.imprint nav { gap: 0 1.6rem; }
+
+	.page-home, .page-cv { padding-bottom: 5rem; }
+	.set .big { padding-top: 4.5rem; margin-bottom: 1.8rem; font-size: 16.2vw; margin-left: 0; }
+	.item { display: block; padding-bottom: 2.4rem; }
+	.def { padding-bottom: 0.9rem; }
+	.wipe path { stroke-width: 1.75; }
+	.lab a { font-size: 1.9rem; min-height: 44px; min-width: 44px; padding: 0.5rem 0.4rem 0.2rem; margin-left: -0.05rem; }
+	.item .body, .item .lab { padding-left: 0; }
+	.item .body { padding-left: 0.35rem; }
+	.st { font-size: 1.6rem; line-height: 1.25; }
+	.dem { font-size: 1.25rem; line-height: 1.5; }
+	.term { font-size: 1.2rem; }
+
+	.cvhead { grid-template-columns: 1fr; gap: 1.2rem; padding: 1.4rem var(--m) 1rem; }
+	.cvname a { flex-direction: column; font-size: calc(var(--W) / 7.975); gap: 0.18em; }
+	.cvname a span:first-child { font-size: calc(var(--W) / 2.936); }
+	.cvtitle { font-size: 2.6rem; }
+	.cvmeta { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; font-size: 1.15rem; line-height: 44px; white-space: nowrap; }
+	.parthead { gap: 1rem; margin-left: 0.35rem; }
+	.parthead h2 { font-size: 1.9rem; }
+	.row { grid-template-columns: 4.1rem 1fr; padding-block: 0.35rem 0.6rem; }
+	.row .lab { grid-row: 1 / 3; align-self: start; }
+	.row .lab a { font-size: 1.3rem; padding: 0.15rem 0 0 0.35rem; min-width: 0; }
+	.when { grid-column: 2; font-style: italic; padding: 0; }
+	.when:empty { display: none; }
+	.row .body { grid-column: 2; padding: 0; }
+	.ti { font-size: 1.35rem; }
+	.or { font-style: normal; }
+	.partnote { margin-left: 0.35rem; }
+	.foot-qed { font-size: 30vw; }
+	.foot-row { grid-template-columns: auto auto; justify-content: space-between; column-gap: 1.5rem; font-size: 1.3rem; }
+	.foot-mail { grid-column: 1 / -1; font-size: 1.7rem; }
+	.foot-row li a { display: inline-block; min-height: 44px; line-height: 44px; }
+
+	.cat { display: flex; flex-direction: column; }
+	.mount { order: 1; padding: 0; }
+	.cat-list { order: 2; }
+	.stand { height: 37rem; }
+	.stand { --in: var(--m); }
+	.cap { margin: 0.9rem var(--m) 0; }
+	.cap-t { font-size: 2rem; }
+	.cat-list ol { display: block; }
+	.cat-side { padding: 0.4rem var(--m) 0; }
+	.cat-nav a { line-height: 44px; }
+	.cat .big { font-size: 27vw; margin: 0.6rem 0 1rem; }
+	.cat-intro { font-size: 1.2rem; }
+	.subjects { text-align: left; display: flex; flex-wrap: wrap; column-gap: 1.1rem; padding: 1rem 0 1.2rem; }
+	.subjects button { line-height: 44px; }
+	.cat-list { padding: 0; }
+	.cat-list li { border-top: 1px solid var(--blue-line); padding: 0 var(--m); }
+	.cat-list a { display: block; white-space: normal; padding: 0.8rem 1rem 0.8rem 0; }
+	.bt { display: block; font: 1.6rem/1.12 var(--double); text-wrap: balance; }
+	.ba { display: block; font-size: 1.2rem; margin-top: 0.15rem; }
+	.cat-threads { display: none; }
+	.schol { grid-template-columns: 1fr; }
+	.schol > img { width: 50vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.js .device:not(.made) :is(.fig, .fig-rule) { visibility: visible; animation: none; }
+	*, ::before { transition: none !important; }
+	.rail-svg path.r, :is(.open, .plate-dialog) *, .plate-dialog[open], .plate-dialog.leaving, .gloss, .gloss::before, .face.new, .face.new .roll, .face.new::before { animation: none; }
+}
+
+@media print {
+	@page { margin: 14mm 18mm; }
+	html { font-size: 8.6pt; }
+	body { background: #fff; color: #000; }
+	.skip, .track, .sheet, .idle, .wipe, .foot, .by, .pars { display: none !important; }
+	.page-cv { padding: 0; --lab: 4rem; }
+	.cvhead { background: none; padding: 0 0 3mm; gap: 2mm 6mm; }
+	.cvname a { font-size: 30pt; justify-content: flex-start; gap: 0.28em; line-height: 1.1; }
+	.cvmeta a[href$='/books'], .cvmeta a[href$='.pdf'] { display: none; }
+	.courses { columns: 2; }
+	.lab a { color: #000 !important; }
+	.item, .row, .parthead { opacity: 1 !important; }
+	.cvtitle { font-size: 20pt; }
+	.part { padding-top: 0.8rem; }
+	.row { padding-block: 0.16rem; }
+	.de { max-width: none; }
+	.parthead { margin-bottom: 0.2rem; }
+	.parthead { break-after: avoid; max-width: none; border-bottom-width: 0.5pt; }
+	.row { break-inside: avoid; max-width: none; grid-template-columns: var(--lab) 9rem minmax(0, 1fr); }
+	a { text-decoration: none; }
+	.poster { min-height: 0; }
+}
+@media screen and (max-width: 759px) {
+	/* two rows at every width: how to reach me and the PDF, then everything else */
+	.cvmeta { --gap: clamp(0.7rem, 4vw, 1.75rem); display: flex; flex-wrap: wrap; gap: 0 var(--gap); }
+	.cvmeta p { display: flex; gap: 0 var(--gap); }
+	.cvmeta p:first-child { flex-basis: 100%; }
+	.cvmeta br { display: none; }
+	.cvmeta a[href^='mailto'], .cvmeta a[href$='.pdf'] { font-size: 1.3rem; }
+	.foot-row li a { white-space: nowrap; }
+}
+@media screen and (min-width: 760px) and (orientation: portrait) {
+	.legend { max-width: 34rem; height: 4.05em; }
+	.y1 { font-size: 4.7vw; white-space: nowrap; }
+	.y2 { font-size: 1.7rem; }
+	.y3 { font-size: 11vw; }
+	.y4 { font-size: 4.6vw; }
+}
+@media screen and (max-width: 959px) and (min-width: 760px) {
+	.cat { grid-template-columns: 13rem 4rem minmax(0, 1fr); }
+	.cat-nav { gap: 0 0.8rem; flex-wrap: wrap; }
+	.cat-list { padding-right: 0; }
+	.cat-list a { gap: 0.5rem; }
+	.bt { font-size: 1.2rem; }
+	.ba { font-size: 1.05rem; }
+}
+@media screen and (min-width: 960px) and (max-width: 1180px) {
+	.cat { grid-template-columns: 16rem 6rem minmax(0, 1fr); }
+	.bt { font-size: 1.6rem; }
+	.ba { font-size: 1.3rem; }
+}
+@media screen and (max-width: 359px) {
+	.cvmeta, .cvmeta a[href^='mailto'], .cvmeta a[href$='.pdf'] { font-size: 1.1rem; }
+	.parthead { flex-wrap: wrap; gap: 0 1rem; }
+	.cvmeta { --gap: 0.6rem; }
+}
+/* Books on a wide screen: titles, subjects and covers are set to the height of the window, however many there are.
+   Lines never go below 24px; past that the page scrolls and the covers stay put. */
+@media screen and (min-width: 1181px) {
+	/* --side: what the heading and introduction take from the left column; --pad: above and below the titles */
+	.cat { --side: 28rem; --pad: 1.3rem; --row: clamp(24px, calc((100svh - 2 * var(--pad)) / var(--n)), 1.736rem); --srow: clamp(24px, calc((100svh - var(--side)) / var(--s)), 1.775rem); }
+	.cat-list { padding-block: var(--pad); }
+	.cat-list li, .cat-list a { height: var(--row); line-height: var(--row); } /* two typefaces on one line would otherwise add 2px a row */
+	.bt { font-size: calc(var(--row) / 1.24); line-height: inherit; }
+	.ba { font-size: calc(var(--row) / 1.51); line-height: inherit; }
+	.subjects button { font-size: calc(var(--srow) / 1.42); line-height: var(--srow); display: block; margin-left: auto; }
+	.stand { position: sticky; top: 0; height: 100svh; }
+	/* the shelf and the summary share one place, so that one can give way to the other */
+	.mount { display: grid; grid-template-columns: minmax(0, 1fr); }
+	.stand, .open { grid-area: 1 / 1; align-self: start; }
+	.open { position: sticky; inset: auto; top: 0; height: 100svh; background: none; z-index: 1; }
+	.stand { transition: opacity 0.45s ease 0.15s, visibility 0s; }
+	.away .stand { opacity: 0; visibility: hidden; transition: opacity 0.32s ease, visibility 0s 0.32s; }
+}
+@media screen and (min-width: 1181px) and (max-height: 1000px) {
+	.cat { --side: 25.2rem; }
+	.cat .big { font-size: 4.8rem; margin: 1rem 0 0.6rem -0.04em; }
+	.subjects { padding-top: 0.75rem; }
+}
+@media screen and (min-width: 1181px) and (max-height: 820px) {
+	.cat { --side: 20.6rem; --pad: 12px; }
+	.cat-side { padding-block: 0.75rem; }
+	.cat .big { font-size: 3.6rem; margin: 0.6rem 0 0.4rem -0.04em; }
+	.cat-intro { font-size: 1rem; line-height: 1.32; }
+	.subjects { padding-top: 0.5rem; }
+}
+/* Smaller laptops: the columns give the shelf more room, and the longest title sets the size of the list. */
+@media screen and (min-width: 1181px) and (max-width: 1439px) {
+	.cat { grid-template-columns: 15.5rem 4.5rem 31rem minmax(0, 1fr); --row: clamp(24px, calc((100svh - 2 * var(--pad)) / var(--n)), 25px); }
+	.cat-list { padding-right: 0.5rem; }
+}

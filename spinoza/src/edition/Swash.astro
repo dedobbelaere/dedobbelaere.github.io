@@ -1,0 +1,9 @@
+---
+// The Fell italics carry their swash capitals in the private use area. Readers and search get the plain word; the eye gets the swash.
+import { kern } from './kern';
+interface Props { t: string }
+const { t } = Astro.props;
+const map: Record<string, string> = { A: '\uE00C', D: '\uE016', M: '\uE017', P: '\uE018', T: '\uE019' };
+const words = t.split(' ').map((w) => (map[w[0]] ?? w[0]) + w.slice(1)).join(' ');
+---
+<span class="sr">{t}</span><span class="swash" aria-hidden="true" set:html={kern(words, 'italic')} />

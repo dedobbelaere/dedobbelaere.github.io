@@ -1,0 +1,83 @@
+---
+import Layout from '../edition/Layout.astro';
+import Figure from '../edition/Figure.astro';
+import Swash from '../edition/Swash.astro';
+import { kern } from '../edition/kern';
+import { definitions, axioms, propositions, scholium, cite, links, paths, person, byKey, strip, nodes, runs } from '../edition/system';
+const start = byKey.get('P11')!;
+const join = (a: string[]) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1));
+const citedBy = nodes.filter((n) => n.cites.includes(start.key)).map((n) => n.key);
+const threads = `Rests on ${join(runs(start.cites))}.${citedBy.length ? ` Cited by ${join(runs(citedBy))}.` : ''}`;
+---
+<Layout title={person.name} page="home">
+	<header class="poster" slot="top">
+		<h1 class="name">
+			<span class="sr">{person.name}</span>
+			<span class="n1" aria-hidden="true" set:html={kern('ADAM')} />
+			<span class="n2" aria-hidden="true"><span set:html={kern('DeDOB')} /><span class="hy">-</span><br class="br" /><span set:html={kern('BELAERE')} /></span>
+		</h1>
+		<div class="device" tabindex="0" role="slider" aria-label="Every item on this site, in order" aria-valuemin="1" aria-valuemax={nodes.length} aria-valuenow={nodes.indexOf(start) + 1} aria-valuetext={`${start.key}. ${strip(start.html)} ${threads}`}>
+			<Figure start={start.key} />
+		</div>
+		<p class="legend"><span class="legend-k">{start.key}</span> <span class="legend-t" set:html={strip(start.html)} /> <span class="legend-c">{threads}</span></p>
+		<p class="pyramid">
+			<span class="y1">I’m a philosopher at the University of Rochester,</span>
+			<span class="y2">working primarily in</span>
+			<span class="y3" set:html={kern('METAPHYSICS,')} />
+			<span class="y4">bioethics, <i>and the</i> philosophy <Fragment set:html={kern('of AI')} />.</span>
+		</p>
+		<div class="imprint">
+			<p lang="la">Ordine Geometrico demonstrata</p>
+			<nav aria-label="Pages">
+				<a href={paths.cv}>CV</a>
+				<a href={paths.books}>Reads</a>
+				<a href={links.email}>{person.email}</a>
+			</nav>
+		</div>
+	</header>
+
+	<svg class="idle" aria-hidden="true"></svg>
+	<div class="wipe wipe-up" aria-hidden="true"><svg></svg></div>
+	<div class="wipe wipe-down" aria-hidden="true"><svg></svg></div>
+
+	<section class="set" aria-labelledby="h-def">
+		<h2 id="h-def" class="big"><Swash t="Definitions" /></h2>
+		{definitions.map((d) => (
+			<article class="item def" id={d.id} data-key={d.key}>
+				<h3 class="lab"><a href={`#${d.id}`}>{d.key}</a></h3>
+				<div class="body"><p class="term">{d.term}</p><div><p class="st" set:html={d.html} /><p class="dem"><i>Expl.</i> <Fragment set:html={cite(d.dem)} /></p></div></div>
+			</article>
+		))}
+	</section>
+
+	<section class="set" aria-labelledby="h-ax">
+		<h2 id="h-ax" class="big"><Swash t="Axioms" /></h2>
+		{axioms.map((d) => (
+			<article class="item" id={d.id} data-key={d.key}>
+				<h3 class="lab"><a href={`#${d.id}`}>{d.key}</a></h3>
+				<div class="body"><p class="st" set:html={d.html} /><p class="dem" set:html={cite(d.dem)} /></div>
+			</article>
+		))}
+	</section>
+
+	<section class="set" aria-labelledby="h-prop">
+		<h2 id="h-prop" class="big"><Swash t="Propositions" /></h2>
+		{propositions.map((d) => (
+			<article class="item" id={d.id} data-key={d.key}>
+				<h3 class="lab"><a href={`#${d.id}`}>{d.key}</a></h3>
+				<div class="body">
+					<p class="st" set:html={d.html} />
+					<p class="dem"><i>Dem.</i> <Fragment set:html={cite(d.dem)} /></p>
+				</div>
+			</article>
+		))}
+	</section>
+
+	<section class="set" aria-labelledby="h-sch">
+		<h2 id="h-sch" class="big"><Swash t="Scholium" /></h2>
+		<article class="item" id={scholium.id} data-key="S1">
+			<h3 class="lab"><a href={`#${scholium.id}`}>S1</a></h3>
+			<div class="body"><p class="st">{scholium.html}</p><p class="dem" set:html={cite(scholium.dem)} /></div>
+		</article>
+	</section>
+</Layout>

@@ -1,63 +1,18 @@
-# Astro Starter Kit: Blog
+# dedobb.xyz
 
-```sh
-npm create astro@latest -- --template blog
-```
+Two sites from one repository, built with [Astro](https://astro.build) by one job (`.github/workflows/deploy.yml`) on every push to `main` and every night, when new books are fetched.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+| Site | Build | Output | Host |
+|---|---|---|---|
+| [dedobb.xyz](https://dedobb.xyz) | `npm run build` | `dist/` | GitHub Pages |
+| [spinoza.dedobb.xyz](https://spinoza.dedobb.xyz) | `npm run build:spinoza`, after the other | `dist-spinoza/` | Cloudflare |
 
-Features:
+- `src/data/site.ts`: the words and facts of both sites.
+- `public/DeDobbelaere_CV.pdf`: the CV as a PDF, replaced by hand.
+- `src/pages/`, `src/design/`: the main site. `spinoza/`: the other one.
+- `scripts/sync-books.js`: fetches the books from Calibre-Web, with the `CALIBRE_*` secrets or a local `calibre-web_info.txt`. Without either, it keeps the books that are there.
+- `src/data/short-summaries.ts`: shorter summaries for books whose own would not fit.
+- `scripts/check-build.mjs`: runs after each build and stops a broken one from being published.
+- `scripts/letters.mjs`: run again if the name, "Curriculum Vitae" or their typefaces change.
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+The Cloudflare step runs when the repository variable `SPINOZA_LIVE` is `true`. It needs the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.

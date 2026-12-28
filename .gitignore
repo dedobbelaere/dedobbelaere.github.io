@@ -1,5 +1,6 @@
 # build output
 dist/
+dist-spinoza/
 # generated types
 .astro/
 
@@ -32,3 +33,4 @@ public/covers/
 
 # Claude Code local config (dev server launch settings)
 .claude/
+.wrangler/

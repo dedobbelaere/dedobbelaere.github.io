@@ -1,0 +1,86 @@
+---
+import Layout from '../edition/Layout.astro';
+import Swash from '../edition/Swash.astro';
+import { books, subjects, byKey, cite, gloss, links, paths, person, smart } from '../edition/system';
+import { kern } from '../edition/kern';
+import { booksIntro } from '../../../src/data/site';
+// Everything the books cite on the other two pages
+const glosses = [...new Set(books.flatMap((b) => b.cites))].filter((k) => byKey.get(k)!.page !== 'books').map(gloss);
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z]+/g, '-');
+---
+<Layout title={`Reads, ${person.name}`} page="books" rail={false}>
+	<div class="cat" style={`--n:${books.length};--s:${subjects.length};${[2, 3, 4, 5].map((r) => `--c${r}:${Math.ceil(books.length / r)}`).join(';')}`}>
+		<svg class="cat-threads" aria-hidden="true"></svg>
+		<div class="cat-side">
+			<nav class="cat-nav" aria-label="Pages"><a href={paths.home}>{person.name}</a> <a href={paths.cv}>CV</a> <a href={links.email}>Email</a></nav>
+			<h1 class="big" set:html={kern('Reads', 'italic')} />
+			<p class="cat-intro">{smart(booksIntro.replace(/^Below is/, 'This is')) /* the list stands beside it here, not below */}</p>
+			<h2 class="sr">Subjects</h2>
+			<ul class="subjects">
+				{subjects.map((s) => <li><button type="button" data-tag={s.slug} aria-pressed="false">{smart(s.name)}</button></li>)}
+			</ul>
+		</div>
+		<div class="cat-list">
+			<h2 class="sr">Index of titles</h2>
+			<ol>
+				{books.map((b) => (
+					<li data-key={b.key} data-tags={b.tags.map(slug).join(' ')}>
+						<a href={`#${b.id}`} data-open={b.key}><span class="bt">{b.title}</span> <span class="ba">{b.authors}</span></a>
+					</li>
+				))}
+			</ol>
+		</div>
+		<section class="mount" aria-label="Plates">
+			<div class="stand">
+				<div class="bay">
+					<div class="stage" aria-hidden="true"><div class="face"><div class="roll"><a class="cut" href={`#${books[0].id}`} data-open={books[0].key} data-full={books[0].cover} tabindex="-1"><img src={books[0].thumb} alt="" /></a></div></div></div>
+					<div class="shelf">
+						<ul class="plates">
+							{books.map((b, i) => <li class:list={{ out: i === 0 }} data-key={b.key} data-tags={b.tags.map(slug).join(' ')}><a class="cut" href={`#${b.id}`} data-open={b.key} data-full={b.cover} tabindex="-1"><img src={b.thumb} width={b.w} height={b.h} alt={`Cover of ${b.title}`} /></a></li>)}
+						</ul>
+					</div>
+				</div>
+				{/* Before anything is seen: the book named in the address, or the last one looked at in this visit. */}
+				<script is:inline>
+					(() => {
+						try {
+							const k = sessionStorage.getItem('reading'), all = [...document.querySelectorAll('.plates a')];
+							const b = all.find((a) => a.hash === location.hash) || all.find((a) => a.dataset.open === k), a = document.querySelector('.stage a');
+							if (!b || b.dataset.open === a.dataset.open) return;
+							document.querySelector('.plates .out').classList.remove('out');
+							b.parentElement.classList.add('out');
+							a.href = b.hash; a.dataset.open = b.dataset.open; a.dataset.full = b.dataset.full;
+							a.firstElementChild.src = b.firstElementChild.src;
+						} catch { /* storage may be off */ }
+					})();
+				</script>
+				<div class="cap"></div>
+			</div>
+			<div class="open" hidden></div>
+		</section>
+	</div>
+	<section class="scholia" aria-label="Summaries">
+		{books.map((b) => (
+			<article class="schol" id={b.id} data-schol={b.key}>
+				<img src={b.thumb} width={b.w} height={b.h} alt={`Cover of ${b.title}`} loading="lazy" />
+				<div>
+					<h3 tabindex="-1" set:html={kern(b.title)} />
+					<p class="sa">{b.authors}{b.series && <>, <i>{b.series}</i></>}</p>
+					{b.paras.map((p, i) => <p class="sp">{i === 0 && <i>Schol. </i>}{p}</p>)}
+					<p class="sc"><span>{b.tags.map(smart).join(', ')}.</span> <Fragment set:html={cite(b.dem)} /></p>
+				</div>
+			</article>
+		))}
+	</section>
+	<div class="glosses" hidden>
+		{glosses.map((g) => (
+			<div id={`gloss-${g.id}`} data-gloss={g.key}>
+				<p class="gl-h"><i>{g.key}</i> <span set:html={g.head} /></p>
+				<p class="gl-t" set:html={g.text} />
+				{g.more.map((t) => <p class="gl-d" set:html={t} />)}
+				<p class="gl-go"><a href={g.url}>Go to {g.key}</a></p>
+			</div>
+		))}
+	</div>
+	<dialog class="plate-dialog" aria-label="Summary"></dialog>
+</Layout>

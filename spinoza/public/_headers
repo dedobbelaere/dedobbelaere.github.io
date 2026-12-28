@@ -1,0 +1,7 @@
+# Ask search engines not to list this edition, so that dedobb.xyz is the one people find.
+# Do not also block it in robots.txt: a crawler that cannot fetch a page never sees this.
+/*
+  X-Robots-Tag: noindex
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

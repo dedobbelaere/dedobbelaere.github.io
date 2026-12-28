@@ -1,5 +1,5 @@
 {
-  "name": "astro-temp",
+  "name": "dedobb.xyz",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -7,14 +7,21 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/sync-books.js && astro build",
+    "build": "node scripts/sync-books.js && astro build && node scripts/check-build.mjs main",
+    "build:spinoza": "astro build --config astro.spinoza.config.mjs && node scripts/check-build.mjs spinoza",
     "preview": "astro preview",
     "astro": "astro",
     "sync-books": "node scripts/sync-books.js"
   },
   "dependencies": {
-    "@astrojs/mdx": "^6.0.2",
     "@astrojs/sitemap": "^3.7.3",
+    "@fontsource-variable/newsreader": "^6.0.1",
+    "@fontsource/im-fell-double-pica": "^6.0.0",
+    "@fontsource/im-fell-dw-pica": "^6.0.0",
+    "@fontsource/im-fell-dw-pica-sc": "^6.0.0",
+    "@fontsource/im-fell-french-canon": "^6.0.0",
+    "@fontsource/im-fell-french-canon-sc": "^6.0.0",
+    "@fontsource/im-fell-great-primer": "^6.0.0",
     "astro": "^6.4.4",
     "sharp": "^0.34.3"
   }

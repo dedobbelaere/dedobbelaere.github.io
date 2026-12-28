@@ -1,0 +1,32 @@
+---
+import { person, links } from './data';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href, image = new URL('/share.png', Astro.site).href;
+const about = { '@context': 'https://schema.org', '@type': 'Person', name: person.name, url: Astro.site!.href, email: links.email, jobTitle: 'Ph.D. student in philosophy', affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Rochester' }, sameAs: [links.philpeople, links.orcid, links.linkedin] };
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={person.name} />
+<link rel="canonical" href={url} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#fbfcfd" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={person.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${person.name}, philosopher at the University of Rochester`} />
+<meta name="twitter:card" content="summary_large_image" />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(about)} />
+{import.meta.env.PROD && <Fragment>
+	<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-EFDEWV6B5R"></script>
+	<script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EFDEWV6B5R')</script>
+</Fragment>}

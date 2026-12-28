@@ -1,0 +1,75 @@
+---
+import Layout from '../edition/Layout.astro';
+import { kern } from '../edition/kern';
+import { definitions, parts, cite, links, paths, person, smart } from '../edition/system';
+const areas = definitions.slice(1, 3);
+const quoted = (k?: string, t = '') => (k === 'talk' || (k === 'presentation' && !/^(Commenter|Selected)/.test(t)) ? `“${t}”` : t);
+---
+<Layout title={`CV, ${person.name}`} page="cv">
+	<header class="cvhead" slot="top">
+		<h1 class="cvname">
+			<a href={paths.home}><span set:html={kern('ADAM')} /> <span set:html={kern('DeDOBBELAERE')} /></a>
+			<span class="cvtitle" set:html={kern('Curriculum Vitæ', 'italic')} />
+		</h1>
+		<div class="cvmeta">
+			<p><a href={links.email}>{person.email}</a><br /><a href={links.pdf}>PDF of this CV</a></p>
+			<p><a href={links.philpeople}>PhilPeople</a><br /><a href={links.orcid}>ORCID</a></p>
+			<p><a href={links.linkedin}>LinkedIn</a><br /><a href={paths.books}>Reads</a></p>
+		</div>
+	</header>
+
+	<svg class="idle" aria-hidden="true"></svg>
+	<div class="wipe wipe-up" aria-hidden="true"><svg></svg></div>
+	<div class="wipe wipe-down" aria-hidden="true"><svg></svg></div>
+
+	<section class="part" aria-labelledby="h-areas">
+		<div class="parthead"><h2 id="h-areas" set:html={kern('Research Areas')} /></div>
+		{areas.map((d) => (
+			<article class="row" id={d.id} data-key={d.key}>
+				<p class="lab"><a href={`#${d.id}`}>{d.key}</a></p>
+				<p class="when">{d.key === 'D2' ? 'Specialization' : 'Competence'}</p>
+				<div class="body"><h3 class="ti">{d.html.replace(/\.$/, '')}</h3></div>
+			</article>
+		))}
+	</section>
+
+	{parts.map((p) => (
+		<section class={`part part-${p.id}`} aria-labelledby={`h-${p.id}`}>
+			<div class="parthead"><h2 id={`h-${p.id}`} set:html={kern(p.title)} /><p class="pars" lang="la">Pars {p.pars}</p></div>
+			{p.note && <p class="partnote">{p.note}</p>}
+			{p.items.map((it) => {
+				const e = it.entry;
+				const c = it.dem ? `&ensp;<span class="by">${cite(it.dem)}</span>` : '';
+				return (
+					<article class="row" id={it.id} data-key={it.key}>
+						<p class="lab"><a href={`#${it.id}`}>{it.key}</a></p>
+						<p class="when">{e ? smart(e.dates) : ''}</p>
+						<div class="body">
+							{e ? (
+								<>
+									<h3 class="ti">{e.href ? <a href={e.href} set:html={smart(quoted(e.kind, e.title))} /> : <Fragment set:html={smart(quoted(e.kind, e.title))} />}</h3>
+									{e.occurrences ? (
+										<p class="or" set:html={e.occurrences.map((o) => `${smart(o.venue)}${e.occurrences!.length > 1 ? `, ${o.dates}` : ''}`).join('<br>') + c} />
+									) : (
+										<p class="or" set:html={[e.kind === 'teaching' || e.kind === 'public' ? e.role : '', e.org, e.kind === 'education' ? e.role : '', e.place].filter(Boolean).map((x) => smart(x!)).join(', ') + (e.kind === 'grant' && e.detail?.startsWith('$') ? `, ${e.detail}` : '') + c} />
+									)}
+									{e.detail && !e.detail.startsWith('$') && <p class="de" set:html={smart(e.detail)} />}
+								</>
+							) : it.courses ? (
+								<>
+									<h3 class="ti"><Fragment set:html={it.label + c} /></h3>
+									<ul class="courses">{it.courses.map((x) => <li set:html={x.replace(/\(.*\)$/, (t) => t.split(/(?<=[&,]) /).map((w) => `<span class="who">${w}</span>`).join(' ')) /* a name is never broken */} />)}</ul>
+								</>
+							) : (
+								<>
+									<h3 class="ti">{it.label}</h3>
+									<p class="or" set:html={it.value + c} />
+								</>
+							)}
+						</div>
+					</article>
+				);
+			})}
+		</section>
+	))}
+</Layout>

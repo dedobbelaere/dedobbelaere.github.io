@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { addSmallCovers } from './book-covers.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const INFO_FILE = path.join(__dirname, '..', 'calibre-web_info.txt');
@@ -162,9 +163,12 @@ async function main() {
   // Sort by author last name
   processedBooks.sort((a, b) => a.authorSort.localeCompare(b.authorSort));
 
+  const finished = await addSmallCovers(processedBooks);
+  if (!finished.length) throw new Error('No books found. Stopping, so the published list is not replaced by an empty one.');
+
   await fs.mkdir(path.dirname(OUTPUT_JSON), { recursive: true });
-  await fs.writeFile(OUTPUT_JSON, JSON.stringify(processedBooks, null, 2));
-  console.log(`Saved ${processedBooks.length} books to ${OUTPUT_JSON}`);
+  await fs.writeFile(OUTPUT_JSON, JSON.stringify(finished, null, 2));
+  console.log(`Saved ${finished.length} books to ${OUTPUT_JSON}`);
 }
 
 function getAuthorSortName(name) {

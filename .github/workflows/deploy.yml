@@ -1,3 +1,7 @@
+# Builds both sites from this repository, on every push to main and every night (for new books):
+#   dedobb.xyz          -> GitHub Pages
+#   spinoza.dedobb.xyz  -> Cloudflare, once the repository variable SPINOZA_LIVE is set to true
+# The books are fetched once. A problem with the Spinoza site never holds up the main one.
 name: Deploy Astro site to Pages
 
 on:
@@ -19,6 +23,8 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
+    outputs:
+      spinoza: ${{ steps.spinoza.outcome }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -31,6 +37,18 @@ jobs:
           CALIBRE_SHELF_URL: ${{ secrets.CALIBRE_SHELF_URL }}
           CALIBRE_USERNAME: ${{ secrets.CALIBRE_USERNAME }}
           CALIBRE_PASSWORD: ${{ secrets.CALIBRE_PASSWORD }}
+      - name: Build the Spinoza edition
+        id: spinoza
+        continue-on-error: true # reported by deploy-spinoza below, so the main site still goes out
+        run: npm run build:spinoza
+      - name: Keep the Spinoza edition for its deploy
+        if: steps.spinoza.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: spinoza
+          path: dist-spinoza
+          retention-days: 1
 
   deploy:
     needs: build
@@ -42,3 +60,29 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  deploy-spinoza:
+    needs: build
+    if: vars.SPINOZA_LIVE == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Stop if the Spinoza edition did not build
+        if: needs.build.outputs.spinoza != 'success'
+        run: |
+          echo "::error::The Spinoza edition did not build. See its step in the build job. The main site is not affected."
+          exit 1
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Fetch the built site
+        uses: actions/download-artifact@v4
+        with:
+          name: spinoza
+          path: dist-spinoza
+      - name: Deploy to Cloudflare
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config spinoza/wrangler.jsonc
