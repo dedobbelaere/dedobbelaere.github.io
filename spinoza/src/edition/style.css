@@ -33,7 +33,7 @@ a:hover { text-decoration-thickness: 2px; }
 .skip:focus { top: 0.75rem; }
 
 /* ---------- Title page ---------- */
-.poster { --W: min(calc(100vw - 2 * var(--m)), 182svh - 21.9rem); position: relative; z-index: 3; min-height: 100svh; background: var(--blue); overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center; padding: clamp(1rem, 3svh, 2.25rem) var(--m) 1.1rem; }
+.poster { --W: min(calc(100vw - 2 * var(--m)), 182svh - 21.9rem); position: relative; z-index: 3; min-height: 100svh; background: var(--blue); overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0.6rem var(--m) 1.1rem; }
 .name { position: relative; z-index: 1; width: var(--W); font-family: var(--canon); line-height: 1; white-space: nowrap; display: flex; flex-direction: column; align-items: center; }
 .n1, .n2 { display: block; line-height: 0.7; padding-top: 0.02em; }
 .n1 { transform: translateX(0.012em); font-size: calc(var(--W) / 2.911); letter-spacing: -0.004em; }
@@ -72,7 +72,8 @@ a:hover { text-decoration-thickness: 2px; }
 .y2 { font: 1.35rem/1.5 var(--primer); }
 .y3 { font: clamp(2.2rem, min(4.4vw, 6.4svh), 5rem)/0.95 var(--canon); letter-spacing: 0.06em; margin-right: -0.06em; }
 .y4 { font: clamp(1.7rem, min(2.8vw, 4.4svh), 3.1rem)/1.2 var(--canon); }
-.imprint { width: var(--W); border-top: 1px solid var(--ink); padding-top: 0.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 2rem; font: 1.6rem/1.2 var(--double); }
+/* At the head of the page, so that the title page does not look finished at its foot. It covers the threads that would rise through it. */
+.imprint { position: relative; z-index: 4; width: var(--W); background: var(--blue); box-shadow: 0 -1.2rem 0 var(--blue); border-bottom: 1px solid var(--ink); margin-bottom: clamp(1rem, 2.6svh, 1.8rem); padding-bottom: 0.3rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 2rem; font: 1.6rem/1.2 var(--double); }
 .imprint p { font-style: italic; }
 .imprint nav { display: flex; gap: 0 2.5rem; }
 .imprint a { padding: 0.6rem 0; }
@@ -362,7 +363,7 @@ a:hover { text-decoration-thickness: 2px; }
 	html { scroll-padding-top: 20vh; }
 	.track { display: none; }
 	/* title page: the surname is broken over two lines, as a compositor would have broken it */
-	.poster { --W: calc(100vw - 2 * var(--m)); padding-top: 1.5rem; }
+	.poster { --W: calc(100vw - 2 * var(--m)); padding-top: 0.9rem; }
 	.n2 { font-size: calc(var(--W) / 4.529); margin-top: 0; line-height: 0.7; }
 	.n2 > span:first-child { font-size: calc(var(--W) / 3.674); }
 	.hy { display: inline; font-size: calc(var(--W) / 3.674); }

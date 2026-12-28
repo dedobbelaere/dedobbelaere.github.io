@@ -11,6 +11,14 @@ const threads = `Rests on ${join(runs(start.cites))}.${citedBy.length ? ` Cited 
 ---
 <Layout title={person.name} page="home">
 	<header class="poster" slot="top">
+		<div class="imprint">
+			<p lang="la">Ordine Geometrico demonstrata</p>
+			<nav aria-label="Pages">
+				<a href={paths.cv}>CV</a>
+				<a href={paths.books}>Reads</a>
+				<a href={links.email}>{person.email}</a>
+			</nav>
+		</div>
 		<h1 class="name">
 			<span class="sr">{person.name}</span>
 			<span class="n1" aria-hidden="true" set:html={kern('ADAM')} />
@@ -26,14 +34,6 @@ const threads = `Rests on ${join(runs(start.cites))}.${citedBy.length ? ` Cited 
 			<span class="y3" set:html={kern('METAPHYSICS,')} />
 			<span class="y4">bioethics, <i>and the</i> philosophy <Fragment set:html={kern('of AI')} />.</span>
 		</p>
-		<div class="imprint">
-			<p lang="la">Ordine Geometrico demonstrata</p>
-			<nav aria-label="Pages">
-				<a href={paths.cv}>CV</a>
-				<a href={paths.books}>Reads</a>
-				<a href={links.email}>{person.email}</a>
-			</nav>
-		</div>
 	</header>
 
 	<svg class="idle" aria-hidden="true"></svg>
