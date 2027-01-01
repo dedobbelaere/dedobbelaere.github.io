@@ -3,8 +3,9 @@
 	"name": "dedobb-spinoza",
 	"compatibility_date": "2026-12-17",
 	"assets": { "directory": "../dist-spinoza" },
-	// The first deploy creates the DNS record and certificate for this address.
-	"routes": [{ "pattern": "spinoza.dedobb.xyz", "custom_domain": true }],
+	// The address, spinoza.dedobb.xyz, is connected in Cloudflare (this Worker > Settings >
+	// Domains & Routes) and stays connected between deploys. It is left out here so the deploy
+	// token needs access to this one Worker only, not to the domain or the other Workers.
 	"workers_dev": false,
 	"preview_urls": false
 }

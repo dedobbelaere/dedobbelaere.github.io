@@ -15,4 +15,4 @@ Two sites from one repository, built with [Astro](https://astro.build) by one jo
 - `scripts/check-build.mjs`: runs after each build and stops a broken one from being published.
 - `scripts/letters.mjs`: run again if the name, "Curriculum Vitae" or their typefaces change.
 
-The Cloudflare step runs when the repository variable `SPINOZA_LIVE` is `true`. It needs the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+The Cloudflare step runs when the repository variable `SPINOZA_LIVE` is `true`. It needs the secrets `CLOUDFLARE_API_TOKEN` (a token with the Editor role on the `dedobb-spinoza` Worker only) and `CLOUDFLARE_ACCOUNT_ID`. The address itself is connected in Cloudflare, not by the deploy.
